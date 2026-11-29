@@ -1,0 +1,34 @@
+# Every setting used by `claims-risk run`. Fixed before results were seen; no tuning on test folds.
+
+seed: 42
+
+cv:
+  folds: 5
+  repeats: 3                 # repeated stratified K-fold, provider-level
+
+audit_budgets: [0.05, 0.10]  # fraction of providers an auditor can review, ranked by score
+calibration_bins: 10
+
+# Nested feature sets; each adds to the one before it.
+feature_sets: [volume, aggregates, network, neighbour_labels]
+# Scored alone: does the network carry fraud signal at all, apart from the aggregates?
+standalone_sets: [network_only, neighbour_only]
+
+models:
+  logreg:
+    C: 1.0
+    max_iter: 5000
+  random_forest:
+    n_estimators: 500
+    min_samples_leaf: 5
+  xgboost:
+    n_estimators: 400
+    learning_rate: 0.05
+    max_depth: 4
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+shap:
+  model: xgboost
+  feature_set: neighbour_labels
+  top: 15

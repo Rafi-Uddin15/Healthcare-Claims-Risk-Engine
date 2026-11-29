@@ -1,0 +1,20 @@
+{
+  "labelled_providers": 5410,
+  "fraud_providers": 506,
+  "prevalence": 0.09353049907578559,
+  "unlabelled_providers_in_graph": 1353,
+  "claims_labelled": 558211,
+  "claims_unlabelled": 135392,
+  "beneficiaries": 148072,
+  "graph_edges": {
+    "bene": 263026,
+    "phys": 9893
+  },
+  "isolated_providers": {
+    "bene": 19,
+    "phys": 1471
+  },
+  "low_volume_cut_claims": 31.0,
+  "low_volume_providers": 2729,
+  "low_volume_fraud": 66
+}
